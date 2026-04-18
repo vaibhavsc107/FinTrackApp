@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="css/style.css">
+    <title>FinTrack Live Dashboard</title>
+</head>
+<body>
+    <div class="navbar"><h1>FinTrack Dashboard</h1></div>
+    <div class="container">
+        <div class="card animate-in">
+            <h2>Current Status</h2>
+            <div class="dashboard">
+                <div class="stat-box">
+                    <div class="stat-title">Income</div>
+                    <div class="stat-value">$<span id="inc">0.00</span></div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-title">Expense</div>
+                    <div class="stat-value">$<span id="exp">0.00</span></div>
+                </div>
+                <div class="stat-box balance-box">
+                    <div class="stat-title">Balance</div>
+                    <div class="stat-value">$<span id="bal">0.00</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card animate-in">
+            <h2>Add Transaction</h2>
+            <form id="transaction-form" class="transaction-form">
+                <div class="form-row">
+                    <label for="type">Type</label>
+                    <select id="type">
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label for="description">Description</label>
+                    <input id="description" type="text" placeholder="Salary, rent, groceries" required>
+                </div>
+                <div class="form-row">
+                    <label for="amount">Amount</label>
+                    <input id="amount" type="number" min="0" step="0.01" placeholder="0.00" required>
+                </div>
+                <button type="submit" class="primary-button">Add Transaction</button>
+            </form>
+        </div>
+
+        <div class="card animate-in">
+            <h2>Transaction History</h2>
+            <div class="table-wrapper">
+                <table id="transaction-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <div id="empty-state" class="empty-state">No transactions yet. Add one above.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const transactions = [];
+        const tableBody = document.querySelector('#transaction-table tbody');
+        const emptyState = document.getElementById('empty-state');
+        const incomeEl = document.getElementById('inc');
+        const expenseEl = document.getElementById('exp');
+        const balanceEl = document.getElementById('bal');
+
+        document.getElementById('transaction-form').addEventListener('submit', event => {
+            event.preventDefault();
+            addTransaction();
+        });
+
+        function addTransaction() {
+            const type = document.getElementById('type').value;
+            const description = document.getElementById('description').value.trim();
+            const amount = parseFloat(document.getElementById('amount').value);
+
+            if (!description || isNaN(amount) || amount <= 0) {
+                alert('Please enter a valid description and amount greater than 0.');
+                return;
+            }
+
+            transactions.push({ type, description, amount });
+            renderTransactions();
+            updateTotals();
+            document.getElementById('transaction-form').reset();
+        }
+
+        function renderTransactions() {
+            tableBody.innerHTML = '';
+            if (transactions.length === 0) {
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            transactions.forEach((txn, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td class="${txn.type}">${txn.type}</td>
+                    <td>${txn.description}</td>
+                    <td>${txn.type === 'expense' ? '-' : ''}$${txn.amount.toFixed(2)}</td>
+                `;
+                tableBody.appendChild(tr);
+            });
+        }
+
+        function updateTotals() {
+            const totalIncome = transactions
+                .filter(txn => txn.type === 'income')
+                .reduce((sum, txn) => sum + txn.amount, 0);
+            const totalExpense = transactions
+                .filter(txn => txn.type === 'expense')
+                .reduce((sum, txn) => sum + txn.amount, 0);
+
+            incomeEl.innerText = totalIncome.toFixed(2);
+            expenseEl.innerText = totalExpense.toFixed(2);
+            balanceEl.innerText = (totalIncome - totalExpense).toFixed(2);
+        }
+
+        // Optional sync button if you want to fetch static backend values later
+        async function fetchData() {
+            try {
+                const res = await fetch('http://localhost:8000/api/data');
+                const data = await res.json();
+                incomeEl.innerText = data.income.toFixed(2);
+                expenseEl.innerText = data.expense.toFixed(2);
+                balanceEl.innerText = (data.income - data.expense).toFixed(2);
+            } catch (error) {
+                console.error('Unable to fetch backend data', error);
+            }
+        }
+    </script>
+</body>
+</html>

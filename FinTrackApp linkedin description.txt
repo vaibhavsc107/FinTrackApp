@@ -1,0 +1,42 @@
+Optimizing tool selection...
+
+Read [](file:///d%3A/Jspider/Next%20level%20batch/project/FinTrackApp/src/com/fintrack/main/FinTrackServer.java)
+
+Read [](file:///d%3A/Jspider/Next%20level%20batch/project/FinTrackApp/src/com/fintrack/models/Expense.java)
+
+Read [](file:///d%3A/Jspider/Next%20level%20batch/project/FinTrackApp/src/com/fintrack/models/Transaction.java)
+
+Read [](file:///d%3A/Jspider/Next%20level%20batch/project/FinTrackApp/src/com/fintrack/logic/AlertSystem.java)
+
+Read [](file:///d%3A/Jspider/Next%20level%20batch/project/FinTrackApp/database/schema.sql)
+
+Read [](file:///d%3A/Jspider/Next%20level%20batch/project/FinTrackApp/frontend/index.html#1-1), lines 1 to 50
+
+Read [](file:///d%3A/Jspider/Next%20level%20batch/project/FinTrackApp/frontend/index.html#51-51), lines 51 to 100
+
+Read [](file:///d%3A/Jspider/Next%20level%20batch/project/FinTrackApp/frontend/css/style.css)
+
+I'm excited to share my latest project: **FinTrackApp**, a comprehensive personal finance tracking application I built from scratch! 🚀
+
+As someone passionate about financial literacy and software development, I wanted to create a tool that helps users monitor their income, expenses, and overall financial health in real-time. FinTrackApp is a full-stack application that combines a robust backend with an intuitive frontend, demonstrating key concepts in web development, database management, and object-oriented programming.
+
+### Key Features:
+- **Live Dashboard**: A responsive web interface displaying current income, expenses, and balance with dynamic updates.
+- **Transaction Management**: Add income or expense entries with descriptions and amounts, stored in a structured database.
+- **Transaction History**: View a detailed table of all transactions, with color-coded entries for easy identification (green for income, red for expenses).
+- **Alert System**: A background thread that periodically checks for upcoming subscription renewals, simulating proactive financial notifications.
+- **Data Persistence**: Integrated with a MySQL database using a well-defined schema for users and transactions.
+
+### Technologies Used:
+- **Backend**: Java (using HttpServer for a lightweight REST API), with custom models (Transaction and Expense classes) and a threaded AlertSystem for asynchronous operations.
+- **Frontend**: HTML5, CSS3 (with modern styling, animations, and responsive design), and vanilla JavaScript for dynamic interactions and DOM manipulation.
+- **Database**: MySQL with a relational schema for scalable data storage.
+- **Architecture**: MVC-inspired structure, separating concerns between models, logic, and presentation layers.
+
+This project challenged me to integrate multiple technologies seamlessly—from setting up a simple HTTP server to handling client-side state management without frameworks. I learned a lot about asynchronous programming in Java, CSS animations for better UX, and ensuring data integrity in SQL. It's a great example of how full-stack development can solve real-world problems while keeping things lightweight and maintainable.
+
+If you're interested in personal finance tools, web development, or just want to connect over tech projects, feel free to reach out! I'd love to discuss the code, potential improvements, or collaborate on similar ideas.
+
+#Java #WebDevelopment #FullStack #FinanceTech #SoftwareEngineering #PersonalProject #CodingJourney
+
+What do you think—have you built any finance-related apps? Let's chat! 💬

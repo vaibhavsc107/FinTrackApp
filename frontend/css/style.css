@@ -1,0 +1,27 @@
+.navbar { background: #2c3e50; color: white; padding: 1.2rem; text-align: center; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { margin: 0; background: #f1f6fb; color: #333; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+.container { display: grid; gap: 20px; max-width: 1100px; margin: 20px auto; padding: 0 20px; }
+.card { background: white; padding: 1.8rem; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+.dashboard { display: grid; grid-template-columns: repeat(3, minmax(180px, 1fr)); gap: 16px; margin-top: 20px; }
+.stat-box { border-radius: 14px; padding: 20px; background: #2e86de; color: white; text-align: center; }
+.balance-box { background: #27ae60; }
+.stat-title { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.85; }
+.stat-value { margin-top: 12px; font-size: 2rem; font-weight: 700; }
+.transaction-form { display: grid; gap: 14px; }
+.form-row { display: grid; gap: 8px; }
+label { font-weight: 600; }
+input, select { width: 100%; border: 1px solid #d1d8e0; border-radius: 10px; padding: 12px 14px; font-size: 1rem; outline: none; transition: border-color 0.2s ease; }
+input:focus, select:focus { border-color: #2e86de; }
+.primary-button { background: #2e86de; border: none; color: white; padding: 12px 18px; font-size: 1rem; border-radius: 10px; cursor: pointer; transition: transform 0.15s ease, background 0.15s ease; }
+.primary-button:hover { transform: translateY(-1px); background: #1b4f72; }
+.table-wrapper { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+th, td { padding: 14px 12px; text-align: left; border-bottom: 1px solid #ecf0f1; }
+th { background: #f6f8fb; font-weight: 700; }
+.expense { color: #c0392b; font-weight: 700; }
+income { color: #27ae60; font-weight: 700; }
+.empty-state { margin-top: 16px; color: #7f8c8d; font-style: italic; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.animate-in { animation: slideUp 0.45s ease-out; }
+@media (max-width: 900px) { .dashboard { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .card { padding: 1.4rem; } th, td { padding: 12px 10px; } }
